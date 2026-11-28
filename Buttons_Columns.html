@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3x3 Colored Button Grid</title>
+    <style>
+      /* Grid container: creates 3 equal columns */
+      .button-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 15px; /* Space between rows and columns */
+        max-width: 600px;
+        margin: 40px auto;
+      }
+
+      /* Shared styling for all buttons */
+      .btn {
+        padding: 16px 20px;
+        font-size: 16px;
+        font-weight: bold;
+        color: white;
+        border: none;
+        border-radius: 100px;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+      }
+
+      .btn:hover {
+        opacity: 0.85;
+      }
+
+      /* Individual button colors */
+      .btn-1 {
+        background-color: #3fe639;
+      } /* Red */
+      .btn-2 {
+        background-color: #f4a261;
+      } /* Orange */
+      .btn-3 {
+        background-color: #e9c46a;
+        color: #222;
+      } /* Yellow with dark text */
+      .btn-4 {
+        background-color: #2a9d8f;
+      } /* Teal */
+      .btn-5 {
+        background-color: #457b9d;
+      } /* Steel Blue */
+      .btn-6 {
+        background-color: #1d3557;
+      } /* Navy */
+      .btn-7 {
+        background-color: #8338ec;
+      } /* Purple */
+      .btn-8 {
+        background-color: #ff006e;
+      } /* Magenta */
+      .btn-9 {
+        background-color: #38b000;
+      } /* Green */
+    </style>
+  </head>
+  <body>
+    <div class="button-grid" id="buttonGrid"></div>
+    <button>Button A</button>
+    <button>Button B</button>
+
+    <p>
+      Slider 1 <input type="range" />
+      <br />
+      Slider 2 <input type="range" />
+      <br />
+      Slider 3 <input type="range" />
+      <br />
+      Slider 4 <input type="range" />
+      <br />
+      Slider 5 <input type="range" />
+      <br />
+      Slider 6 <input type="range" />
+    </p>
+    <script>
+      const grid = document.getElementById("buttonGrid");
+
+      for (let i = 1; i <= 20; i++) {
+        const button = document.createElement("button");
+
+        button.className = "btn btn-" + (((i - 1) % 5) + 1);
+        button.textContent = "Button " + i;
+        const colors = ["white", "yellow", "black", "pink", "orange"];
+
+        button.style.color = colors[(i - 1) % 5];
+        button.style.cursor = "pointer";
+        const container = document.createElement("div");
+
+        const slider = document.createElement("input");
+
+        slider.type = "range";
+        slider.min = 0;
+        slider.max = 100;
+        slider.value = 50;
+        slider.style.width = "100%";
+
+        button.style.width = "100%";
+
+        container.appendChild(button);
+        container.appendChild(slider);
+
+        grid.appendChild(container);
+      }
+    </script>
+  </body>
+</html>
